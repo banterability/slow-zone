@@ -6,6 +6,7 @@ import { request, type RequestOptions } from "node:https";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import SlowZone, { VERSION } from "./index.js";
+import type { APIResponse } from "./types/responses.js";
 
 vi.mock("node:https", () => ({
   request: vi.fn(),
@@ -60,7 +61,7 @@ const FOLLOW_RESPONSE = {
   },
 };
 
-const ARRIVALS_RESPONSE = {
+const ARRIVALS_RESPONSE: APIResponse = {
   ctatt: {
     tmst: "2026-09-10T17:14:14",
     errCd: "0",

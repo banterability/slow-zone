@@ -1,6 +1,6 @@
 import { describe, test, expect } from "vitest";
 
-import type { BooleanNumber, RouteId, TrainDirection } from "../types/responses.js";
+import type { BooleanNumber, RouteId, TrainDirection, TrainResponse } from "../types/responses.js";
 import { parseLocation } from "./train.js";
 
 const MOCK_ATTRIBUTES = {
@@ -38,6 +38,14 @@ const WITHOUT_COORDINATES = {
   heading: undefined,
 };
 
+const NULL_COORDINATES: TrainResponse = {
+  ...MOCK_ATTRIBUTES,
+  flags: null,
+  lat: null,
+  lon: null,
+  heading: null,
+};
+
 describe("Location", () => {
   test("uses the row's own coordinates", () => {
     const location = parseLocation(MOCK_ATTRIBUTES, MOCK_POSITION);
@@ -61,6 +69,20 @@ describe("Location", () => {
 
   test("returns undefined without coordinates or a position", () => {
     expect(parseLocation(WITHOUT_COORDINATES)).toBeUndefined();
+  });
+
+  test("returns undefined when coordinates are null and no position is given", () => {
+    expect(parseLocation(NULL_COORDINATES)).toBeUndefined();
+  });
+
+  test("falls back to the train's position when coordinates are null", () => {
+    const location = parseLocation(NULL_COORDINATES, MOCK_POSITION);
+
+    expect(location).toStrictEqual({
+      latitude: 41.92973,
+      longitude: -87.70854,
+      heading: 301,
+    });
   });
 
   test("returns undefined when the position is incomplete", () => {
