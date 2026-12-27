@@ -8,7 +8,7 @@ export type APIResponse = {
   ctatt: {
     tmst: string;
     errCd: string;
-    errNm: string;
+    errNm: string | null;
     position?: PositionResponse;
     eta: TrainResponse[];
   };
@@ -36,8 +36,8 @@ export type TrainResponse = {
   isSch: BooleanNumber;
   isDly: BooleanNumber;
   isFlt: BooleanNumber;
-  flags: string;
-  lat?: string;
-  lon?: string;
-  heading?: string;
+  flags: string | null;
+  lat?: string | null;
+  lon?: string | null;
+  heading?: string | null;
 };
