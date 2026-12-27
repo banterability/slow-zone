@@ -99,15 +99,16 @@ describe("Prediction", () => {
     });
   });
 
-  describe("predictionAge", () => {
-    test("returns seconds since prediction time", () => {
+  describe("arrivalSeconds", () => {
+    test("returns the seconds from prediction to arrival and keeps predictionAge as an alias", () => {
       const prediction = parsePrediction({
         ...MOCK_ATTRIBUTES,
-        arrT: "2014-10-07T14:50:27",
+        arrT: "2014-10-07T14:50:56",
         prdt: "2014-10-07T14:49:27",
       });
 
-      expect(prediction.predictionAge).toBe(60);
+      expect(prediction.arrivalSeconds).toBe(89);
+      expect(prediction.predictionAge).toBe(prediction.arrivalSeconds);
     });
   });
 });

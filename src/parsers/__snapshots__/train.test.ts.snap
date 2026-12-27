@@ -13,6 +13,7 @@ exports[`Train > toJSON > returns all attributes 1`] = `
   },
   "prediction": {
     "arrivalMinutes": 1,
+    "arrivalSeconds": 60,
     "arrivalString": "2:50 p.m.",
     "arrivalTime": 2014-10-07T19:50:27.000Z,
     "predictionAge": 60,

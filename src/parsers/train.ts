@@ -75,15 +75,17 @@ export function parsePrediction({ arrT, prdt }: TrainResponse) {
   const predictionTime = asDate(prdt);
   const diffMs = arrivalTime.getTime() - predictionTime.getTime();
 
-  const predictionAge = Math.round(diffMs / 1000);
+  const arrivalSeconds = Math.round(diffMs / 1000);
   const arrivalMinutes = Math.round(diffMs / 60000);
   const arrivalString = Dateline(arrivalTime).getAPTime();
 
   return {
     arrivalMinutes: arrivalMinutes,
+    arrivalSeconds: arrivalSeconds,
     arrivalString: arrivalString,
     arrivalTime: arrivalTime,
-    predictionAge: predictionAge,
+    /** @deprecated Use arrivalSeconds instead. */
+    predictionAge: arrivalSeconds,
     predictionTime: predictionTime,
   };
 }
