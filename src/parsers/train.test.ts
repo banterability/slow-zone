@@ -1,6 +1,6 @@
 import { describe, beforeAll, afterAll, test, expect, vi } from "vitest";
 
-import { parseTrain } from "./train.js";
+import { parseStation, parseTrain } from "./train.js";
 
 const MOCK_TRAIN_JSON = JSON.stringify({
   staId: "40160",
@@ -25,6 +25,15 @@ const MOCK_TRAIN_JSON = JSON.stringify({
 });
 
 describe("Train", () => {
+  test("trims trailing whitespace from the stop description", () => {
+    const station = parseStation({
+      ...JSON.parse(MOCK_TRAIN_JSON),
+      stpDe: "Service toward O'Hare ",
+    });
+
+    expect(station.stop.description).toBe("Service toward O'Hare");
+  });
+
   describe("toJSON", () => {
     beforeAll(() => {
       vi.useFakeTimers();

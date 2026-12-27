@@ -28,7 +28,7 @@ export function parseStation({ staId, stpId, staNm, stpDe }: TrainResponse) {
     name: staNm,
     stop: {
       id: asInteger(stpId),
-      description: stpDe,
+      description: stpDe.trim(),
     },
   };
 }
