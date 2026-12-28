@@ -41,9 +41,6 @@
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },
-  "dependencies": {
-    "dateline": "5.1.0"
-  },
   "devDependencies": {
     "@types/node": "26.6.12",
     "oxfmt": "0.84.0",
