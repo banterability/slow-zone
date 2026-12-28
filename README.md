@@ -25,8 +25,8 @@ const client = new SlowZone({ apiKey: "afafafafafafafafafafafafafafafaf" });
 #### `getArrivalsForStation(stationId, options?)`
 
 | Key         | Value                                                                                                                   |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `stationId` | A ]TA station ID. See the [CTA API Documentation][2] for valid values.                                                  |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `stationId` | A CTA station ID. See the [CTA API Documentation][2] for valid values.                                                  |
 | `options`   | (Optional) Additional key/value pairs to pass through to the API. See the [CTA API documentation][2] for valid options. |
 
 Returns a Promise that either resolves with an array of objects, each describing a predicted train, or rejects with an error.
@@ -40,7 +40,7 @@ client.getArrivalsForStation(41020)
 
 #### `getArrivalsForStop(stopId, options?)`
 
-| Key       | Value                                                                                                                 |
+| Key       | Value                                                                                                                   |
 | --------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `stopId`  | A CTA stop ID. See the [CTA API Documentation][2] for valid values.                                                     |
 | `options` | (Optional) Additional key/value pairs to pass through to the API. See the [CTA API documentation][2] for valid options. |
@@ -140,13 +140,13 @@ Data about the predicted train's current location:
 
 The prediction itself, in a number of formats:
 
-| Key                         | Value                                                                                                                          |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `prediction.arrivalMinutes` | (Integer) The number of minutes until the train arrives at the station, rounded to the nearest minute                          |
-| `prediction.arrivalString`  | (String) A user-friendly string of the time a train is expected to arrive, in Chicago time                                     |
-| `prediction.arrivalTime`    | (Date) The date & time the train is predicted to arrive at the station, as an absolute instant (CTA times are in Chicago time) |
-| `prediction.predictionAge`  | (Integer) The number of seconds that have elapsed since the prediction was made                                                |
-| `prediction.predictionTime` | (Date) The date & time when the prediction was generated, as an absolute instant (CTA times are in Chicago time)               |
+| Key                         | Value                                                                                                                                         |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prediction.arrivalMinutes` | (Integer) The number of minutes until the train arrives at the station, rounded to the nearest minute                                         |
+| `prediction.arrivalString`  | (String) A user-friendly string of the time a train is expected to arrive, in Chicago time                                                   |
+| `prediction.arrivalTime`    | (Date) The date & time the train is predicted to arrive at the station, as an absolute instant (CTA times are in Chicago time)                 |
+| `prediction.predictionAge`  | (Integer) The number of seconds that have elapsed since the prediction was made                                                               |
+| `prediction.predictionTime` | (Date) The date & time when the prediction was generated, as an absolute instant (CTA times are in Chicago time)                              |
 
 #### Route
 
@@ -165,7 +165,7 @@ Data about the predicted train's route:
 Data about the station the prediction is relative to:
 
 | Key                        | Value                                                                                                                |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `station.id`               | (Integer) The GTFS station ID of the station the prediction is relative to                                           |
 | `station.name`             | (String) The name of the station the prediction is relative to                                                       |
 | `station.stop.id`          | (Integer) The GTFS stop ID of the stop the prediction is relative to                                                 |
@@ -177,16 +177,16 @@ Flags that may affect the reliability or display
 context of a prediction:
 
 | Key                  | Value                                                                                                                                     |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `status.approaching` | (Boolean) Indicates that a train is approaching the station                                                                              |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `status.approaching` | (Boolean) Indicates that a train is approaching the station                                                                               |
 | `status.delayed`     | (Boolean) Indicates that a train has not reached the next waypoint by the time the prediction expected and it may no longer be accurate   |
-| `status.faulty`     | (Boolean) Indicates an issue with the train tracker system that prevents a prediction from being made                                    |
+| `status.faulty`      | (Boolean) Indicates an issue with the train tracker system that prevents a prediction from being made                                     |
 | `status.scheduled`   | (Boolean) Indicates that a prediction is based on the preset schedule, not a train in motion. Frequently seen at the start & end of lines |
 
 ## Development
 
 | Command       | Description          |
-| ------------ | -------------------- |
+| ------------- | -------------------- |
 | `npm install` | Install dependencies |
 | `npm test`    | Run tests            |
 
