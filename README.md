@@ -89,9 +89,9 @@ Slow Zone reformats and decorates the response from the CTA API to speed up comm
   "prediction": {
     "arrivalMinutes": 1,
     "arrivalString": "2:50 p.m.",
-    "arrivalTime": "2014-10-07T21:50:27.000Z",
+    "arrivalTime": "2014-10-07T19:50:27.000Z",
     "predictionAge": 3531786,
-    "predictionTime": "2014-10-07T21:49:27.000Z"
+    "predictionTime": "2014-10-07T19:49:27.000Z"
   },
   "route": {
     "class": "orange",
@@ -140,13 +140,13 @@ Data about the predicted train's current location:
 
 The prediction itself, in a number of formats:
 
-| Key                         | Value                                                                                                                                         |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prediction.arrivalMinutes` | (Integer) The number of minutes until the train arrives at the station, rounded to the nearest minute                                         |
-| `prediction.arrivalString`  | (String) A user-friendly string of the time a train is expected to arrive. Formatted by [Dateline](https://github.com/banterability/dateline) |
-| `prediction.arrivalTime`    | (Date) The date & time the train is predicted to arrive at the station                                                                        |
-| `prediction.predictionAge`  | (Integer) The number of seconds that have elapsed since the prediction was made                                                               |
-| `prediction.predictionTime` | (Date) The date & time when the prediction was generated                                                                                      |
+| Key                         | Value                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `prediction.arrivalMinutes` | (Integer) The number of minutes until the train arrives at the station, rounded to the nearest minute                          |
+| `prediction.arrivalString`  | (String) A user-friendly string of the time a train is expected to arrive, in Chicago time                                     |
+| `prediction.arrivalTime`    | (Date) The date & time the train is predicted to arrive at the station, as an absolute instant (CTA times are in Chicago time) |
+| `prediction.predictionAge`  | (Integer) The number of seconds that have elapsed since the prediction was made                                                |
+| `prediction.predictionTime` | (Date) The date & time when the prediction was generated, as an absolute instant (CTA times are in Chicago time)               |
 
 #### Route
 
