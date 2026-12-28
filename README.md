@@ -140,13 +140,13 @@ Data about the predicted train's current location:
 
 The prediction itself, in a number of formats:
 
-| Key                         | Value                                                                                                                                         |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prediction.arrivalMinutes` | (Integer) The number of minutes until the train arrives at the station, rounded to the nearest minute                                         |
-| `prediction.arrivalString`  | (String) A user-friendly string of the time a train is expected to arrive, in Chicago time                                                   |
-| `prediction.arrivalTime`    | (Date) The date & time the train is predicted to arrive at the station, as an absolute instant (CTA times are in Chicago time)                 |
-| `prediction.predictionAge`  | (Integer) The number of seconds that have elapsed since the prediction was made                                                               |
-| `prediction.predictionTime` | (Date) The date & time when the prediction was generated, as an absolute instant (CTA times are in Chicago time)                              |
+| Key                         | Value                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `prediction.arrivalMinutes` | (Integer) The number of minutes until the train arrives at the station, rounded to the nearest minute                          |
+| `prediction.arrivalString`  | (String) A user-friendly string of the time a train is expected to arrive, in Chicago time                                     |
+| `prediction.arrivalTime`    | (Date) The date & time the train is predicted to arrive at the station, as an absolute instant (CTA times are in Chicago time) |
+| `prediction.predictionAge`  | (Integer) The number of seconds that have elapsed since the prediction was made                                                |
+| `prediction.predictionTime` | (Date) The date & time when the prediction was generated, as an absolute instant (CTA times are in Chicago time)               |
 
 #### Route
 
